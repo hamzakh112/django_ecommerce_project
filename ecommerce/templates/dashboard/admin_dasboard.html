@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<ul>
+    <li><a href="{% url 'manage_categories' %}">Manage Categories</a></li>
+    <li><a href="{% url 'manage_products' %}">Manage Products</a></li>
+    <li><a href="{% url 'manage_orders' %}">View Orders</a></li>
+</ul>
+{% endblock %}

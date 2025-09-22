@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block hero %}
+<div class="hero">
+    <div class="hero-content">
+        <h1 class="display-4 fw-bold">Welcome to MyShop</h1>
+        <p class="lead">Shop the best products at unbeatable prices</p>
+        <a href="#products" class="btn btn-warning btn-lg mt-3">Shop Now</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4">Our Products</h2>
+<div id="products" class="row">
+    {% for product in products %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/300" class="card-img-top" alt="No image">
+                {% endif %}
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text text-muted">${{ product.price }}</p>
+                    <a href="{% url 'product_detail' product.slug %}" class="btn btn-primary btn-sm">View</a>
+                    <a href="{% url 'add_to_cart' product.slug %}" class="btn btn-success btn-sm">Add to Cart</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-center">No products available.</p>
+    {% endfor %}
+</div>
+{% endblock %}

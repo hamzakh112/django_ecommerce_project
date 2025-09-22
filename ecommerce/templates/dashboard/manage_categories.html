@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Manage Categories</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Add Category</button>
+</form>
+
+<h3>Existing Categories</h3>
+<ul>
+    {% for cat in categories %}
+        <li>{{ cat.name }} ({{ cat.slug }})</li>
+    {% endfor %}
+</ul>
+{% endblock %}

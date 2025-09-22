@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Customer Orders</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th><th>Customer</th><th>Total</th><th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.user.username }}</td>
+            <td>${{ order.get_total_price }}</td>
+            <td>{{ order.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
