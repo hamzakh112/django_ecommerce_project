@@ -1,13 +1,32 @@
 {% extends "base.html" %}
+
 {% block content %}
-<h2>{{ product.name }}</h2>
-<p>{{ product.description }}</p>
-<p>Price: ${{ product.price }}</p>
-
-{% if product.image %}
-  <img src="{{ product.image.url }}" width="200" />
-{% endif %}
-
-<br><br>
-<a href="{% url 'add_to_cart' product.slug %}" class="btn btn-success">Add to Cart</a>
+<section class="py-4">
+    <div class="row">
+        <div class="col-md-6 mb-4 mb-md-0">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" class="img-fluid rounded-4 shadow-sm" alt="{{ product.name }}">
+            {% else %}
+                <img src="https://via.placeholder.com/500" class="img-fluid rounded-4 shadow-sm" alt="No image">
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <h1 class="fw-bold mb-2">{{ product.name }}</h1>
+            <p class="fw-bold mb-2">
+                PKR {{ product.price }}
+            </p>
+            <p class="mb-4">
+                {{ product.description }}
+            </p>
+            <div class="d-flex gap-2">
+                <a href="{% url 'add_to_cart' product.slug %}" class="btn btn-dark">
+                    Add to Cart
+                </a>
+                <a href="{% url 'product_list' %}" class="btn btn-outline-light">
+                    Continue Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

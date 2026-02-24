@@ -9,11 +9,11 @@
   <h4>Your Cart</h4>
   <ul>
     {% for item in cart.items.all %}
-      <li>{{ item.product.name }} (x{{ item.quantity }}) - ${{ item.get_total_price }}</li>
+      <li>{{ item.product.name }} (x{{ item.quantity }}) - PKR {{ item.get_total_price }}</li>
     {% endfor %}
   </ul>
 
-  <p><strong>Total:</strong> ${{ cart.get_total_price }}</p>
+  <p><strong>Total:</strong> PKR {{ cart.get_total_price }}</p>
 
   <button type="submit">Place Order</button>
 </form>

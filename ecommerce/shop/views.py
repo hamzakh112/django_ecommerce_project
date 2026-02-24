@@ -1,23 +1,44 @@
 from django.shortcuts import redirect, render, get_object_or_404
-from django.contrib.auth.decorators import login_required  # 👈 yeh import karo
+from django.contrib.auth.decorators import login_required
 from django.contrib.admin.views.decorators import staff_member_required
 
 from .forms import CheckoutForm
-from .models import Cart, CartItem, Order, OrderItem, Product
+from .models import Cart, CartItem, Category, Order, OrderItem, Product
 from django.contrib.auth.decorators import user_passes_test
 
 from .forms import forms
 
-# sirf staff/admin users ko allow karo
 def admin_required(view_func):
     return user_passes_test(lambda u: u.is_staff)(view_func)
 def product_list(request):
+    category_slug = request.GET.get("category")
     products = Product.objects.all()
-    return render(request, "shop/product_list.html", {"products": products})
+    if category_slug:
+        products = products.filter(category__slug=category_slug)
+    categories = Category.objects.all()
+    context = {
+        "products": products,
+        "categories": categories,
+        "active_category": category_slug,
+    }
+    return render(request, "shop/product_list.html", context)
 
 def product_detail(request, slug):
     product = get_object_or_404(Product, slug=slug)
     return render(request, "shop/product_detail.html", {"product": product})
+
+def categories_page(request):
+    categories = Category.objects.all()
+    return render(request, "shop/categories.html", {"categories": categories})
+
+def about_page(request):
+    return render(request, "shop/about.html")
+
+def contact_page(request):
+    submitted = False
+    if request.method == "POST":
+        submitted = True
+    return render(request, "shop/contact.html", {"submitted": submitted})
 
 def _get_cart(request):
     cart_id = request.session.get("cart_id")

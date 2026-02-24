@@ -2,5 +2,5 @@
 {% block content %}
 <h2>Order Successful 🎉</h2>
 <p>Thank you {{ order.full_name }} for your order!</p>
-<p>Total Paid: ${{ order.get_total_price }}</p>
+<p>Total Paid: PKR {{ order.get_total_price }}</p>
 {% endblock %}
